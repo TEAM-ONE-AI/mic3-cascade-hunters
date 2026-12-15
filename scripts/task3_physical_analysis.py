@@ -27,7 +27,7 @@ from typing import Any
 import numpy as np
 
 from mic3.blind_fit import fit_map_blind, load_experiment_blind, unblind_comparison
-from mic3.forward_fast import CascadeBank
+from mic3.forward_fast import CascadeBank, _GH_W, _GH_X, render_multiscale_nb
 from mic3.inverse import CascadeInverseSolver, NuisanceConfig, PosteriorCalibration
 from mic3.qmc import load_qmc_cascade
 
@@ -114,6 +114,28 @@ def _run_tight_fit(job: dict[str, Any]) -> dict[str, Any]:
     t_s = float(np.sqrt(np.sum(w * (np.array([c["theta"] for c in cands_out]) - t_m) ** 2)))
     e_s = float(np.sqrt(np.sum(w * (np.array([c["eps"] for c in cands_out]) - e_m) ** 2)))
 
+    # Reconstruct final warped prediction to compute TRUE final warped Pearson r (not Stage-1 coarse_corr)
+    best_ent = _BANK.by_name[res.map_cascade]
+    Af_b, Ac_b = _BANK.ensure_multiscale(best_ent)
+    bp = res.best_params
+    L_best = render_multiscale_nb(
+        Af_b, Ac_b, _BANK.sigma_grid, best_ent.tnu, best_ent.w0, best_ent.dw,
+        bias, gate,
+        bp["V_cnp"], bp["dV_per_nu"], bp["c_nl"], bp["dE0"], bp["gamma_tip"],
+        bp["sigma_E_eff"], bp["sigma_nu"], bp["r_cf"], _GH_X, _GH_W, True,
+    )
+    u = bias / 100.0
+    tau = np.exp(bp["tau_b1"] * u + bp["tau_b2"] * u * u)
+    pred = tau[:, None] * L_best
+    m_idx = col_mask > 0.5
+    Y_pos = np.clip(didv[:, m_idx], 0.0, None)
+    P_pos = np.clip(pred[:, m_idx], 0.0, None)
+    Yn = Y_pos / (Y_pos.mean(axis=0, keepdims=True) + 1e-12)
+    Pn = P_pos / (P_pos.mean(axis=0, keepdims=True) + 1e-12)
+    yc = (Yn - Yn.mean()).ravel()
+    pc = (Pn - Pn.mean()).ravel()
+    warped_r = float(yc @ pc / (np.linalg.norm(yc) * np.linalg.norm(pc) + 1e-12))
+
     out = {
         "label": job["label"],
         "kind": job["kind"],
@@ -134,6 +156,7 @@ def _run_tight_fit(job: dict[str, Any]) -> dict[str, Any]:
             "quad_offgrid_theta": cands_out[0]["theta"],
             "quad_offgrid_eps": cands_out[0]["eps"],
         },
+        "warped_pearson_r": round(warped_r, 4),
         "coarse_corr": round(res.candidates[0].coarse_corr, 4),
         "best_nll": round(cands_out[0]["final_nll"], 2),
         "best_params": {k: round(v, 4) for k, v in res.best_params.items()},

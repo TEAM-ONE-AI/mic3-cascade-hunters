@@ -12,7 +12,29 @@ from pathlib import Path
 
 import numpy as np
 
-from cascade_hunters.params import write_params
+from cascade_hunters.params import thf_params, write_params
+
+
+def write_params_extrapolated(path: Path, theta: float, eps: float, w0w1: float) -> dict:
+    """Linearly extrapolate THF parameters beyond [1.00, 1.10] deg from (1.08, 1.10) nodes.
+
+    Explicitly marked as a post-unblinding linear-extrapolation diagnostic.
+    """
+    if 1.00 - 1e-9 <= theta <= 1.10 + 1e-9:
+        return write_params(str(path), theta=theta, eps=eps, w0w1=w0w1)
+    p1 = thf_params(1.08, eps, w0w1)["thf"]
+    p2 = thf_params(1.10, eps, w0w1)["thf"]
+    alpha = (theta - 1.10) / 0.02
+    thf = {k: float(p2[k] + alpha * (p2[k] - p1[k])) for k in p2}
+    thf["THETA"] = float(theta)
+    P = {
+        "source": "linear extrapolation beyond 1.10 deg from (1.08, 1.10) THF grid nodes (post-unblinding diagnostic)",
+        "point": {"theta": float(theta), "w0w1": float(w0w1), "xi_nm": 10, "eps": float(eps)},
+        "extrapolated": True,
+        "thf": thf,
+    }
+    path.write_text(json.dumps(P, indent=1) + "\n")
+    return P
 
 
 def pack_sweep_to_npz(sweep_dir: Path, params_json: dict, out_npz: Path, T_K: float, terms: str) -> dict:
@@ -71,13 +93,18 @@ def main() -> None:
     ap.add_argument("--step", type=float, default=0.1)
     ap.add_argument("--maxit", type=int, default=180)
     ap.add_argument("--out-root", type=Path, default=Path("runs/offgrid"))
+    ap.add_argument("--extrapolate-theta", action="store_true")
+    ap.add_argument("--post-unblinding", action="store_true")
     args = ap.parse_args()
 
     run_dir = args.out_root / args.name
     sweep_dir = run_dir / "sweep"
     run_dir.mkdir(parents=True, exist_ok=True)
     params_path = run_dir / "params.json"
-    P = write_params(str(params_path), theta=args.theta, eps=args.eps, w0w1=args.w0w1)
+    if args.extrapolate_theta:
+        P = write_params_extrapolated(params_path, theta=args.theta, eps=args.eps, w0w1=args.w0w1)
+    else:
+        P = write_params(str(params_path), theta=args.theta, eps=args.eps, w0w1=args.w0w1)
 
     env = os.environ.copy()
     env["IPT_NPROC"] = str(args.nproc)
@@ -112,6 +139,7 @@ def main() -> None:
         w0w1=args.w0w1,
         T_K=args.T,
         terms=args.terms,
+        post_unblinding_diagnostic=bool(args.post_unblinding),
         elapsed_s=round(elapsed, 1),
     )
     (out_npz.with_suffix(".json")).write_text(json.dumps(info, indent=2) + "\n")

@@ -1,0 +1,278 @@
+{
+  "wong2020_fig1c_low": {
+    "map_cascade": "th1.06_w0.7_xi10_eps4",
+    "min_nll": 480853.35,
+    "n_candidates_within_5pct": 1,
+    "n_candidates_within_10pct": 2,
+    "theta_profile": {
+      "delta_nll_pct": {
+        "1.0": 12.77,
+        "1.02": 10.52,
+        "1.04": 15.41,
+        "1.06": 0.0,
+        "1.08": 5.29,
+        "1.1": 14.95
+      },
+      "within_5pct_values": [
+        1.06
+      ],
+      "within_10pct_values": [
+        1.06,
+        1.08
+      ],
+      "width_5pct": 0.0,
+      "width_10pct": 0.02
+    },
+    "eps_profile": {
+      "delta_nll_pct": {
+        "4.0": 0.0,
+        "5.0": 11.1,
+        "6.0": 10.15,
+        "7.0": 22.56,
+        "8.0": 15.12,
+        "9.0": 33.04,
+        "10.0": 30.75
+      },
+      "within_5pct_values": [
+        4.0
+      ],
+      "within_10pct_values": [
+        4.0
+      ],
+      "width_5pct": 0.0,
+      "width_10pct": 0.0
+    },
+    "w0w1_profile": {
+      "delta_nll_pct": {
+        "0.7": 0.0,
+        "0.8": 11.1,
+        "0.9": 14.95
+      },
+      "within_5pct_values": [
+        0.7
+      ],
+      "within_10pct_values": [
+        0.7
+      ],
+      "width_5pct": 0.0,
+      "width_10pct": 0.0
+    }
+  },
+  "oh2021_fig1c": {
+    "map_cascade": "th1.08_w0.7_xi10_eps6",
+    "min_nll": 652187.31,
+    "n_candidates_within_5pct": 7,
+    "n_candidates_within_10pct": 30,
+    "theta_profile": {
+      "delta_nll_pct": {
+        "1.0": 2.35,
+        "1.02": 2.97,
+        "1.04": 4.57,
+        "1.06": 3.9,
+        "1.08": 0.0,
+        "1.1": 4.39
+      },
+      "within_5pct_values": [
+        1.0,
+        1.02,
+        1.04,
+        1.06,
+        1.08,
+        1.1
+      ],
+      "within_10pct_values": [
+        1.0,
+        1.02,
+        1.04,
+        1.06,
+        1.08,
+        1.1
+      ],
+      "width_5pct": 0.1,
+      "width_10pct": 0.1
+    },
+    "eps_profile": {
+      "delta_nll_pct": {
+        "4.0": 12.34,
+        "5.0": 15.03,
+        "6.0": 0.0,
+        "7.0": 5.84,
+        "8.0": 4.39,
+        "9.0": 6.5,
+        "10.0": 6.6
+      },
+      "within_5pct_values": [
+        6.0,
+        8.0
+      ],
+      "within_10pct_values": [
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ],
+      "width_5pct": 2.0,
+      "width_10pct": 4.0
+    },
+    "w0w1_profile": {
+      "delta_nll_pct": {
+        "0.7": 0.0,
+        "0.8": 4.39,
+        "0.9": 4.94
+      },
+      "within_5pct_values": [
+        0.7,
+        0.8,
+        0.9
+      ],
+      "within_10pct_values": [
+        0.7,
+        0.8,
+        0.9
+      ],
+      "width_5pct": 0.2,
+      "width_10pct": 0.2
+    }
+  },
+  "choi2021_fig4a": {
+    "map_cascade": "th1.02_w0.7_xi10_eps8",
+    "min_nll": 350150.79,
+    "n_candidates_within_5pct": 14,
+    "n_candidates_within_10pct": 22,
+    "theta_profile": {
+      "delta_nll_pct": {
+        "1.0": 2.73,
+        "1.02": 0.0,
+        "1.04": 1.57,
+        "1.06": 3.47,
+        "1.08": 4.94,
+        "1.1": 5.71
+      },
+      "within_5pct_values": [
+        1.0,
+        1.02,
+        1.04,
+        1.06,
+        1.08
+      ],
+      "within_10pct_values": [
+        1.0,
+        1.02,
+        1.04,
+        1.06,
+        1.08,
+        1.1
+      ],
+      "width_5pct": 0.08,
+      "width_10pct": 0.1
+    },
+    "eps_profile": {
+      "delta_nll_pct": {
+        "4.0": 40.36,
+        "5.0": 29.26,
+        "6.0": 3.69,
+        "7.0": 7.35,
+        "8.0": 0.0,
+        "9.0": 2.43,
+        "10.0": 1.31
+      },
+      "within_5pct_values": [
+        6.0,
+        8.0,
+        9.0,
+        10.0
+      ],
+      "within_10pct_values": [
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ],
+      "width_5pct": 4.0,
+      "width_10pct": 4.0
+    },
+    "w0w1_profile": {
+      "delta_nll_pct": {
+        "0.7": 0.0,
+        "0.8": 1.31,
+        "0.9": 4.94
+      },
+      "within_5pct_values": [
+        0.7,
+        0.8,
+        0.9
+      ],
+      "within_10pct_values": [
+        0.7,
+        0.8,
+        0.9
+      ],
+      "width_5pct": 0.2,
+      "width_10pct": 0.2
+    }
+  },
+  "qmc_cascade_plot_2": {
+    "map_cascade": "th1.00_w0.9_xi10_eps8",
+    "min_nll": 757081.76,
+    "n_candidates_within_5pct": 2,
+    "n_candidates_within_10pct": 5,
+    "theta_profile": {
+      "delta_nll_pct": {
+        "1.0": 0.0,
+        "1.02": 5.63,
+        "1.04": 14.31,
+        "1.06": 23.26,
+        "1.08": 32.9,
+        "1.1": 49.9
+      },
+      "within_5pct_values": [
+        1.0
+      ],
+      "within_10pct_values": [
+        1.0,
+        1.02
+      ],
+      "width_5pct": 0.0,
+      "width_10pct": 0.02
+    },
+    "eps_profile": {
+      "delta_nll_pct": {
+        "4.0": 49.92,
+        "5.0": 38.34,
+        "6.0": 8.45,
+        "7.0": 20.82,
+        "8.0": 0.0,
+        "9.0": 32.73,
+        "10.0": 2.41
+      },
+      "within_5pct_values": [
+        8.0,
+        10.0
+      ],
+      "within_10pct_values": [
+        6.0,
+        8.0,
+        10.0
+      ],
+      "width_5pct": 2.0,
+      "width_10pct": 4.0
+    },
+    "w0w1_profile": {
+      "delta_nll_pct": {
+        "0.7": 28.35,
+        "0.8": 20.82,
+        "0.9": 0.0
+      },
+      "within_5pct_values": [
+        0.9
+      ],
+      "within_10pct_values": [
+        0.9
+      ],
+      "width_5pct": 0.0,
+      "width_10pct": 0.0
+    }
+  }
+}

@@ -5,13 +5,16 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mic3-cascade-hunters"
 version = "0.1.0"
-description = "MIC Hackathon 3 — 2.3 Cascade Hunters: Magic-Angle Graphene"
+description = "MIC Hackathon 3 — Cascade Hunters (Magic-Angle Graphene)"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
   "numpy>=1.26",
   "scipy>=1.11",
   "matplotlib>=3.8",
+  "scikit-learn>=1.5",
+  "numba>=0.59",
+  "huggingface-hub>=0.25",
 ]
 
 [project.optional-dependencies]
@@ -21,3 +24,7 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["data", "runs", "results", "mlruns", ".venv", ".git"]

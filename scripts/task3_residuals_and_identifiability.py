@@ -179,8 +179,8 @@ def compute_identifiability(fit_rec: dict[str, Any]) -> dict[str, Any]:
 
 def make_fig6_residuals(panels: list[tuple[str, dict[str, Any]]]) -> None:
     """Fig 6: Aligned Observed (Y), Best Warped Fit (Y_hat), Residual (Y - Y_hat) + Variance Breakdown."""
-    fig = plt.figure(figsize=(15.5, 11.2))
-    gs = fig.add_gridspec(len(panels), 4, width_ratios=[1.0, 1.0, 1.08, 1.15], hspace=0.38, wspace=0.28)
+    fig = plt.figure(figsize=(16.5, 11.4))
+    gs = fig.add_gridspec(len(panels), 4, width_ratios=[1.0, 1.0, 1.10, 1.15], hspace=0.40, wspace=0.42)
 
     for row_i, (title, rec) in enumerate(panels):
         Yn, Pn, R, bias, nu = rec["Yn"], rec["Pn"], rec["R"], rec["bias"], rec["nu"]
@@ -236,7 +236,7 @@ def make_fig6_residuals(panels: list[tuple[str, dict[str, Any]]]) -> None:
             ax3.text(bx, bv + 0.05, raw_lbl, ha="center", va="bottom", fontsize=7.2, fontweight="bold")
         ax3.set_xticks(bars_x)
         ax3.set_xticklabels(["|V|≤6\nmV", "6–30\nmV", ">30\nmV", "Reset\nzone", "PH-anti\n(×2)"], fontsize=7.3)
-        ax3.set_ylim(0.0, max(2.2, max(vals) + 0.35))
+        ax3.set_ylim(0.0, max(2.2, max(vals) * 1.18))
         ax3.set_ylabel("Rel. MSE / (2×frac)")
         if row_i == 0:
             ax3.set_title("Residual Localization & PH Asymmetry", fontweight="bold")
@@ -314,11 +314,13 @@ def make_fig7_identifiability(
     ax_e = fig.add_subplot(gs[2, 1])
     for lbl, idd, col, fmt in curves:
         d = idd["eps_profile"]["delta_nll_pct"]
-        xs = sorted(float(k) for k in d)
-        ys = [d[str(x)] for x in xs]
-        ax_e.plot(xs, ys, fmt, color=col, lw=1.6, ms=4.5, label=lbl)
+        # Plot even eps={4,6,8,10} (present on all w0/w1 slices) cleanly to avoid odd-eps grid-sparsity sawtooth
+        xs = [4.0, 6.0, 8.0, 10.0]
+        ys = [d[str(x)] for x in xs if str(x) in d]
+        ax_e.plot(xs[:len(ys)], ys, fmt, color=col, lw=1.6, ms=5.0, label=lbl)
     ax_e.axhline(5.0, color="gray", ls=":", lw=0.9)
-    ax_e.set(xlabel="Dielectric constant ε", ylabel="Profile ΔNLL (%)", title="1D Profile Identifiability: ε (Sharper Minima)")
+    ax_e.set_xticks([4, 6, 8, 10])
+    ax_e.set(xlabel="Dielectric constant ε (even nodes, all w0/w1)", ylabel="Profile ΔNLL (%)", title="1D Profile Identifiability: ε (Sharper Minima)")
     ax_e.grid(alpha=0.25)
 
     ax_w = fig.add_subplot(gs[2, 2])

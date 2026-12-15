@@ -15,18 +15,20 @@ Comparing CT-QMC `cascade_plot_2` (THF, 0% strain, $T = 11.6\text{ K}$, symmetri
 | Model ($T = 11.6\text{ K}$, symm.) | Pinned frac. | Inner pin width ($\nu$) | Depin offset $\delta\nu$ | Branch $|E_{\max}|$ (meV) | $\Delta_H(0)$ (meV) | PH $r$ |
 |---|---:|---:|---:|---:|---:|---:|
 | **CT-QMC `cascade_plot_2`** | `0.648` | `0.693` | `-0.079` | `18.21` | `27.62` | `0.999` |
-| **IPT off-grid `1.05°, ε=6, w=0.8`** | `0.408` (`-37%`) | `0.387` (`-44%`) | `-0.188` (`-0.110`) | `33.46` (`1.84×`) | `54.20` (`1.96×`) | `1.000` |
+| **IPT off-grid `1.05°, ε=6, w=0.8`**\* | `0.408` (`-37%`) | `0.387` (`-44%`) | `-0.188` (`-0.110`) | `33.46` (`1.84×`) | `54.20` (`1.96×`) | `1.000` |
 | **IPT grid `1.06°, ε=6, w=0.8`** | `0.408` | `0.381` | `-0.202` | `33.60` (`1.85×`) | `53.87` (`1.95×`) | `1.000` |
-| **IPT grid `1.06°, ε=10, w=0.8`** | `0.487` | `0.412` | `-0.203` | `22.44` (`1.23×`) | `32.87` (`1.19×`) | `1.000` |
+| **IPT grid `1.06°, ε=10, w=0.8`** | `0.487` | `0.413` | `-0.203` | `22.44` (`1.23×`) | `32.76` (`1.19×`) | `1.000` |
 | **CT-QMC `plot_3` (0.15% strain)** | `0.420` | `0.415` | `-0.147` | `17.59` | `30.57` | `0.615` |
-| **CT-QMC `plot_5` (K-IVC, 5.8 K)** | `0.627` | `0.537` | `-0.079` | `19.19` | `10.84` | `1.000` |
-| **Real STM: `wong2020/fig1c_low`** | `0.093` | `0.341` | `-0.190` | `25.99` | `45.74` | `0.21–0.60` |
-| **Real STM: `oh2021/fig1c`** | `0.058` | `0.138` | `-0.509` | `30.09` | `50.05` | `0.21–0.59` |
-| **Real STM: `choi2021/fig4a`** | `0.124` | `0.473` | `-0.354` | `21.35` | `32.03` | `0.45–0.83` |
+| **CT-QMC `plot_5` (K-IVC, 5.8 K)** | `0.627` | `0.537` | `-0.079` | `19.19` | `10.84` | `0.994` |
+| **Real STM: `wong2020/fig1c_low`** | `0.093` | `0.341` | `-0.190` | `25.99` | `45.74` | `0.485` |
+| **Real STM: `oh2021/fig1c`** | `0.058` | `0.138` | `-0.509` | `30.09` | `50.05` | `0.827` |
+| **Real STM: `choi2021/fig4a`** | `0.124` | `0.473` | `-0.354` | `21.35` | `32.03` | `0.207` |
+
+*\*Off-grid IPT features extracted with STM-like $A_f + 0.1 A_c$ (with $A_f + A_c$: $|E_{\max}| = 33.22\text{ meV}$, $\Delta_H(0) = 53.81\text{ meV}$, inner pin width $= 0.390\,\nu$).*
 
 **Key physical findings:**
 1. **Orthogonal identifiability across the 86-cascade IPT grid:** Dielectric constant $\varepsilon$ strongly governs energy scales ($r(|E_{\max}|, \varepsilon) = -0.952$, $r(\Delta_H(0), \varepsilon) = -0.939$, $r(\mu_{\text{sawtooth}}, \varepsilon) = -0.896$), whereas twist angle $\theta$ ($r = -0.635$) and corrugation $w_0/w_1$ ($r = +0.644$) control outward depinning offsets **orthogonally to $\varepsilon$** ($r(\delta\nu_{\text{depin}}, \varepsilon) = -0.001$).
-2. **Where symmetric IPT fails vs. real STM:** Real STM maps break PH symmetry strongly (like strained `cascade_plot_3` and 8-band `cascade_plot_1`, PH $r \approx 0.60$) and suppress zero-bias pinning (`0.06–0.12` vs `0.41–0.65` in symmetric theory). Subtracting the uniform THF Hartree term $V\nu$ brings IPT's $\mu(\nu)$ span (`28.4–60.4 meV`) into direct agreement with `zhang2026/fig2c_mu` (`25.0–27.8 meV`) and `xiao2026/mu_1p13deg`, while IPT's sawtooth RMS (`5.0–9.8 meV`) remains 2–4× larger than experiment (`1.8–3.3 meV`), quantitatively mirroring IPT's ~1.85× correlation overestimate.
+2. **Where symmetric IPT fails vs. real STM:** Real STM maps break PH symmetry strongly (PH $r = 0.21\text{--}0.83$, compared to `0.999` in symmetric QMC and `0.600–0.615` in strained `cascade_plot_3` / 8-band `cascade_plot_1`) and suppress zero-bias pinning (`0.06–0.12` vs `0.41–0.65` in symmetric theory). Subtracting the uniform THF Hartree term $V\nu$ brings IPT's $\mu(\nu)$ span across the $\theta = 1.04\text{--}1.06^\circ, \varepsilon = 4\text{--}10$ reference slice (`28.4–60.4 meV`; full 86-grid `18.6–69.6 meV`) into direct agreement with `zhang2026/fig2c_mu` (`25.0–27.8 meV`) and `xiao2026/mu_1p13deg`, while IPT's sawtooth RMS (`5.0–9.8 meV`; full 86-grid `3.7–11.9 meV`) remains 2–4× larger than experiment (`1.7–3.3 meV`), quantitatively mirroring IPT's ~1.85× correlation overestimate.
 
 ---
 
@@ -34,7 +36,7 @@ Comparing CT-QMC `cascade_plot_2` (THF, 0% strain, $T = 11.6\text{ K}$, symmetri
 Baseline correlation (`0.833` dev, `0.842` test) succeeds on `noisy-tip` and `warm-broad` but fails on `miscalibrated` and `mixed` profiles whenever gate offset ($V_{\text{cnp}}$), lever arm ($dV/\nu$), gate nonlinearity ($c_{\text{nl}}$), bias offset ($dE_0$), or tip-induced gating ($\gamma_{\text{tip}}$) warp the spectral map.
 
 We built a Numba-accelerated 4-stage Bayesian inverse solver (`src/mic3/forward_fast.py`, `src/mic3/inverse.py`):
-- **Exact forward verification:** Our Numba forward operator matches `cascade_hunters.forward.make_pseudo` to **`1.74e-15` relative $L_2$ error** (and `9.67e-3` for our pre-broadened multi-scale Gaussian bank).
+- **Exact forward verification:** Our Numba forward operator matches `cascade_hunters.forward.make_pseudo` to machine precision (**`< 2e-15`** relative $L_2$ error: `1.80e-15` in `tests/test_inverse.py`, `1.74e-15` on medium/mixed; `< 1%` for our pre-broadened multi-scale Gaussian bank).
 - **Analytical nuisance profiling & glitch rejection:** Tunneling current at the setpoint ($I(V_{\text{set}}, V_g) / I_{\text{set}}$) cancels multiplicative column jitter and tip glitches while assigning inverse-variance column weights; smooth bias background $\tau(V) = \exp(b_1 u + b_2 u^2)$ is profiled via damped Gauss-Newton inside a Huberized heteroscedastic negative log-likelihood (NLL).
 - **Multi-stage global-to-exact inference:** (1) Particle-hole symmetry initialization + coarse smoothed alignment across all 86 cascades using 8 corner/bulk anchors; (2) continuous 8-parameter Powell optimization (`V_cnp, dV_per_nu, c_nl, dE0, gamma_tip, sigma_E, sigma_nu, r_cf`) on top candidates plus self-healing neighbor expansion around the Stage-2 winner; (3) exact discrete-$\nu$ + 7-point Gauss-Hermite refinement; (4) noise-scale-marginalized Bayesian posterior $P(c \mid D) \propto (\text{NLL}_c / \text{NLL}_{\min})^{-\alpha_{\text{eff}}/2}$ with $\alpha_{\text{eff}} = 18$ calibrated strictly on independent synthetic data (`n=240`, seed `77777`, zero `dev` leakage).
 
@@ -63,12 +65,12 @@ Running our blind IPT inverse solver directly on CT-QMC `cascade_plot_2` ($\thet
 | `wong2020/fig1c_low_res` (AA, ~6 K) | `1.06°` | `1.06°, ε=4, w=0.7` | `1.052 ± 0.031°` | `1.08°, ε=4, w=0.7` | `0.449 / 0.578 / 0.523` |
 | `wong2020/fig1c_high_res` (AA, ~6 K) | `1.06°` | `1.04°, ε=4, w=0.7` | `1.057 ± 0.031°` | `1.08°, ε=4, w=0.7` | `0.561` |
 | `oh2021/fig1c` (AA, 0.25 K) | `1.13°` *(off-grid)* | `1.08°, ε=6, w=0.7` | `1.048 ± 0.034°` | `1.08°, ε=6, w=0.7` | `0.464 / 0.588 / 0.590` |
-| `choi2021natphys/fig4a` (AA, 0.4 K) | `1.06°` | `1.02°, ε=8, w=0.7` | `1.036 ± 0.029°` | `1.00°, ε=8, w=0.7` | `0.646 / 0.605 / 0.757` |
+| `choi2021natphys/fig4a` (AA, 0.4 K) | `1.06°` | `1.02°, ε=8, w=0.7` | `1.036 ± 0.030°` | `1.00°, ε=8, w=0.7` | `0.646 / 0.605 / 0.757` |
 | `zhang2026/fig1b` (planar, 0.3 K) | `1.06°` | `1.02°, ε=4, w=0.8` | `1.045 ± 0.034°` | — | `0.332` |
 
 1. **Out-of-sample $\theta$ accuracy & Wong/Oh consistency:** Both `wong2020/fig1c` scans of the same AA site land consistently at `θ = 1.052–1.057°` (MAP `1.06°` vs authors' `1.06°`, `ε=4, w=0.7`). `oh2021/fig1c` (same Yazdani Device A at a `1.13°` local AA spot, `0.25 K`, `±40 mV`) hits the highest available `w0/w1 = 0.7` grid angle (`1.08°`, pushing toward off-grid `1.13°`) and shifts upward by `Δε = +2` (`ε=4 → 6`), consistent with low-$T$ K-IVC/pseudogap splitting (as calibrated on `cascade_plot_5`).
 2. **Feature-driven tension & electrostatic screening:** Feature attribution (`results/task3/feature_attribution.json`) shows that **energy scales alone** (`E_branch = 26–30 meV`, `Δ_H(0) = 45.5–50.0 meV`) place Wong/Oh at raw IPT `ε ≈ 6.2–7.8` (which after CT-QMC bias correction gives physical $\varepsilon_{\text{QMC}} \approx 4\text{--}5.5$ for open-surface hBN/vacuum STM), whereas **suppressed pinning** pulls the 2D fit to `ε = 4, w0/w1 = 0.7` and saturates broadening (`σ_E = 7.5 meV`). Remarkably, blind spectral fits recover the exact monotonic electrostatic gate-screening order **`ε_Wong (4–5) < ε_Oh (6) < ε_Choi (7–8)`**, matching Choi 2021's **7.4× thinner hBN gate dielectric** (`dV/ν = 1.29 V` vs `9.48 V` in Wong 2020).
-3. **Broken PH symmetry:** Fitting electron ($\nu > 0$) and hole ($\nu < 0$) sides independently boosts warped Pearson correlation by **`+0.13` to `+0.15`** on every real STM map, with opposite-sign bias offsets (`dE0 = -8 mV` vs `+8 mV` on Wong 2020) directly echoing the strain-induced finite-bias shift $\Delta_{\text{strain}}$ in CT-QMC `cascade_plot_3`.
+3. **Broken PH symmetry:** Fitting electron ($\nu > 0$) and hole ($\nu < 0$) sides independently raises best-side warped Pearson correlation by **`+0.11` to `+0.13`** on every real STM map (Wong `+0.13`, Oh `+0.13`, Choi `+0.11`), with opposite-sign bias offsets (`dE0 = -8 mV` vs `+8 mV` on Wong 2020) directly echoing the strain-induced finite-bias shift $\Delta_{\text{strain}}$ in CT-QMC `cascade_plot_3`.
 
 ### 3.3 Stretch Goal — Targeted Off-Grid `tbg-ipt` Simulations
 We computed four targeted off-grid `tbg-ipt` cascades (`results/offgrid/`):

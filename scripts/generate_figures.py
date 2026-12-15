@@ -436,7 +436,7 @@ def make_fig4_task3_blind_exploration() -> None:
     ax5.set_xticklabels([x[0] for x in ph_items])
     ax5.set_ylim(0.0, 0.90)
     ax5.set_ylabel("Warped Pearson r")
-    ax5.set_title("Broken PH Symmetry in Real STM\n(Splitting ν>0 / ν<0 Gains +0.13 to +0.15 r)", fontweight="bold")
+    ax5.set_title("Broken PH Symmetry in Real STM\n(Best Half-Side Gains +0.11 to +0.13 r)", fontweight="bold")
     ax5.legend(frameon=False, fontsize=7.5)
     ax5.grid(axis="y", alpha=0.25)
 

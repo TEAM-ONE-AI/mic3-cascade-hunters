@@ -134,7 +134,7 @@ def _run_tight_fit(job: dict[str, Any]) -> dict[str, Any]:
             "quad_offgrid_theta": cands_out[0]["theta"],
             "quad_offgrid_eps": cands_out[0]["eps"],
         },
-        "warped_pearson_r": round(res.candidates[0].coarse_corr, 4),
+        "coarse_corr": round(res.candidates[0].coarse_corr, 4),
         "best_nll": round(cands_out[0]["final_nll"], 2),
         "best_params": {k: round(v, 4) for k, v in res.best_params.items()},
         "top10": cands_out[:10],

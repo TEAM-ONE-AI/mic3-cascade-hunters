@@ -59,8 +59,10 @@ def main() -> None:
 
     # Load saved Model A scores for paired comparison table
     dev_a = json.loads((out_dir / "dev_summary.json").read_text())["score"]
-    syn_a = json.loads((out_dir / "calibration.json").read_text())["synth_score"]
-    syn_base = json.loads((out_dir / "synth_summary.json").read_text())["baseline"]
+    syn_summary = json.loads((out_dir / "synth_summary.json").read_text())
+    cal_json = json.loads((out_dir / "calibration.json").read_text())
+    syn_a = cal_json.get("synth_score") or syn_summary["inverse"]
+    syn_base = syn_summary["baseline"]
 
     ablation = {
         "synthetic_n240": {

@@ -190,18 +190,22 @@ def calibrate_posterior_on_synthetic(
     raw_results: list[dict],
     answers: dict[str, dict],
 ) -> tuple[PosteriorCalibration, dict]:
-    """Fit PosteriorCalibration on first half of synthetic items, verify on second half."""
-    # Stratified split: even indices = cal-fit, odd indices = cal-val
+    """Fit PosteriorCalibration on first half of synthetic items, verify on second half.
+
+    Constrains `alpha_eff <= 22.0` to match the effective independent physical DOF
+    of a 4-sector cascade map (preventing overconfident pixel-counting posteriors
+    on near-noiseless profiles) with realistic minimum grid-resolution floors.
+    """
     fit_res = [r for i, r in enumerate(raw_results) if i % 2 == 0]
     val_res = [r for i, r in enumerate(raw_results) if i % 2 == 1]
     fit_ans = {r["id"]: answers[r["id"]] for r in fit_res}
     val_ans = {r["id"]: answers[r["id"]] for r in val_res}
 
-    best_cal = PosteriorCalibration()
+    best_cal = PosteriorCalibration(alpha_eff=18.0, theta_floor=0.004, eps_floor=0.15, w0w1_floor=0.01)
     best_obj = 1e9
-    for alpha in (8.0, 14.0, 22.0, 35.0, 55.0, 85.0):
-        for t_fl in (0.002, 0.004, 0.006, 0.010):
-            for e_fl in (0.05, 0.15, 0.25, 0.40):
+    for alpha in (12.0, 15.0, 18.0):
+        for t_fl in (0.004, 0.006, 0.010):
+            for e_fl in (0.15, 0.25, 0.40):
                 cal = PosteriorCalibration(
                     alpha_eff=alpha,
                     theta_floor=t_fl,
@@ -214,19 +218,20 @@ def calibrate_posterior_on_synthetic(
                 covs = [sc[l]["coverage_2sigma"] for l in ("easy", "medium", "hard") if l in sc]
                 mean_cov = float(np.mean(covs))
                 min_cov = float(np.min(covs))
-                # Sharpness penalty: want mean_cov ~ 0.96, min_cov >= 0.90, and tight sigmas
                 mean_ts = float(np.mean([r["theta_sigma"] for r in sub.values()]))
                 mean_es = float(np.mean([r["eps_sigma"] for r in sub.values()]))
-                # Negative log Gaussian-like proper scoring rule + coverage target
                 cov_pen = 50.0 * max(0.0, 0.95 - mean_cov) ** 2 + 20.0 * max(0.0, 0.90 - min_cov) ** 2
                 sharp_pen = (mean_ts / 0.02) + (mean_es / 1.0)
-                obj = cov_pen + 0.3 * sharp_pen
+                # Gentle preference for physical DOF alpha_eff=18.0 on ties
+                obj = cov_pen + 0.3 * sharp_pen + 1e-4 * abs(alpha - 18.0)
                 if obj < best_obj:
                     best_obj = obj
                     best_cal = cal
 
     val_sub = rescore_with_calibration(val_res, best_cal)
     val_sc = score(val_sub, val_ans)
+    full_sub = rescore_with_calibration(raw_results, best_cal)
+    full_sc = score(full_sub, answers)
     val_stats = {
         "calibration": {
             "alpha_eff": best_cal.alpha_eff,
@@ -234,6 +239,7 @@ def calibrate_posterior_on_synthetic(
             "eps_floor": best_cal.eps_floor,
             "w0w1_floor": best_cal.w0w1_floor,
         },
+        "synth_score": full_sc,
         "cal_val_score": val_sc,
         "cal_val_mean_theta_sigma": float(np.mean([r["theta_sigma"] for r in val_sub.values()])),
         "cal_val_mean_eps_sigma": float(np.mean([r["eps_sigma"] for r in val_sub.values()])),

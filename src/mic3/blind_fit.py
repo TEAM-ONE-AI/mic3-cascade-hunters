@@ -327,7 +327,7 @@ def unblind_comparison(blind_results: list[dict[str, Any]]) -> list[dict[str, An
             "blind_map_eps": s["map_eps"],
             "blind_mean_eps": s["posterior_mean_eps"],
             "blind_map_w0w1": s["map_w0w1"],
-            "warped_pearson_r": item["warped_pearson_r"],
+            "warped_pearson_r": item.get("warped_pearson_r", item.get("coarse_corr")),
             "delta_theta_map_deg": (
                 round(s["map_theta"] - float(ta), 4)
                 if isinstance(ta, (int, float)) else None

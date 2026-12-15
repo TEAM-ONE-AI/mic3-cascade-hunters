@@ -1,0 +1,44 @@
+{
+  "score": {
+    "medium": {
+      "n": 20,
+      "missing": 0,
+      "exact": 1.0,
+      "near": 1.0,
+      "mean_dtheta": 0.0,
+      "mean_deps": 0.0,
+      "coverage_2sigma": 1.0
+    },
+    "easy": {
+      "n": 20,
+      "missing": 0,
+      "exact": 1.0,
+      "near": 1.0,
+      "mean_dtheta": 0.0,
+      "mean_deps": 0.0,
+      "coverage_2sigma": 1.0
+    },
+    "hard": {
+      "n": 20,
+      "missing": 0,
+      "exact": 1.0,
+      "near": 1.0,
+      "mean_dtheta": 0.0,
+      "mean_deps": 0.0,
+      "coverage_2sigma": 1.0
+    },
+    "overall": 1.0
+  },
+  "calibration": {
+    "alpha_eff": 18.0,
+    "nll_eps": 1e-06,
+    "theta_floor": 0.004,
+    "eps_floor": 0.15,
+    "w0w1_floor": 0.01,
+    "use_bayes_near_decision": false
+  },
+  "misses": [],
+  "mean_theta_sigma": 0.004001,
+  "mean_eps_sigma": 0.15000166666666673,
+  "mean_w0w1_sigma": 0.010000000000000002
+}

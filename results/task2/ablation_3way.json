@@ -1,0 +1,186 @@
+{
+  "synthetic_n240": {
+    "baseline": {
+      "easy": {
+        "n": 80,
+        "missing": 0,
+        "exact": 0.9,
+        "near": 0.9875,
+        "mean_dtheta": 0.002250000000000002,
+        "mean_deps": 0.0,
+        "coverage_2sigma": null
+      },
+      "medium": {
+        "n": 80,
+        "missing": 0,
+        "exact": 0.775,
+        "near": 0.95,
+        "mean_dtheta": 0.005500000000000005,
+        "mean_deps": 0.025,
+        "coverage_2sigma": null
+      },
+      "hard": {
+        "n": 80,
+        "missing": 0,
+        "exact": 0.6125,
+        "near": 0.75,
+        "mean_dtheta": 0.014000000000000012,
+        "mean_deps": 0.2,
+        "coverage_2sigma": null
+      },
+      "overall": 0.8562500000000001
+    },
+    "feature_ml_model_b": {
+      "easy": {
+        "n": 80,
+        "missing": 0,
+        "exact": 0.925,
+        "near": 0.9875,
+        "mean_dtheta": 0.0017500000000000016,
+        "mean_deps": 0.0,
+        "coverage_2sigma": null
+      },
+      "medium": {
+        "n": 80,
+        "missing": 0,
+        "exact": 0.875,
+        "near": 1.0,
+        "mean_dtheta": 0.0025000000000000022,
+        "mean_deps": 0.0,
+        "coverage_2sigma": null
+      },
+      "hard": {
+        "n": 80,
+        "missing": 0,
+        "exact": 0.7625,
+        "near": 0.9625,
+        "mean_dtheta": 0.004500000000000004,
+        "mean_deps": 0.0125,
+        "coverage_2sigma": null
+      },
+      "overall": 0.9791666666666666
+    },
+    "forward_inverse_model_a": {
+      "easy": {
+        "n": 80,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "medium": {
+        "n": 80,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "hard": {
+        "n": 80,
+        "missing": 0,
+        "exact": 0.9875,
+        "near": 1.0,
+        "mean_dtheta": 0.0002500000000000002,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "overall": 1.0
+    }
+  },
+  "heldout_dev_n60": {
+    "baseline": {
+      "medium": {
+        "n": 20,
+        "missing": 0,
+        "exact": 0.55,
+        "near": 0.75,
+        "mean_dtheta": 0.015000000000000013,
+        "mean_deps": 0.1,
+        "coverage_2sigma": null
+      },
+      "easy": {
+        "n": 20,
+        "missing": 0,
+        "exact": 0.9,
+        "near": 0.95,
+        "mean_dtheta": 0.0050000000000000044,
+        "mean_deps": 0.0,
+        "coverage_2sigma": null
+      },
+      "hard": {
+        "n": 20,
+        "missing": 0,
+        "exact": 0.7,
+        "near": 0.85,
+        "mean_dtheta": 0.010000000000000009,
+        "mean_deps": 0.05,
+        "coverage_2sigma": null
+      },
+      "overall": 0.8333333333333334
+    },
+    "feature_ml_model_b": {
+      "medium": {
+        "n": 20,
+        "missing": 0,
+        "exact": 0.9,
+        "near": 0.95,
+        "mean_dtheta": 0.0010000000000000009,
+        "mean_deps": 0.1,
+        "coverage_2sigma": null
+      },
+      "easy": {
+        "n": 20,
+        "missing": 0,
+        "exact": 0.9,
+        "near": 1.0,
+        "mean_dtheta": 0.0020000000000000018,
+        "mean_deps": 0.0,
+        "coverage_2sigma": null
+      },
+      "hard": {
+        "n": 20,
+        "missing": 0,
+        "exact": 0.85,
+        "near": 1.0,
+        "mean_dtheta": 0.0030000000000000027,
+        "mean_deps": 0.0,
+        "coverage_2sigma": null
+      },
+      "overall": 0.9833333333333334
+    },
+    "forward_inverse_model_a": {
+      "medium": {
+        "n": 20,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "easy": {
+        "n": 20,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "hard": {
+        "n": 20,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "overall": 1.0
+    }
+  }
+}

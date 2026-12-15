@@ -1,0 +1,118 @@
+{
+  "seed": 77777,
+  "n_per_level": 80,
+  "baseline": {
+    "easy": {
+      "n": 80,
+      "missing": 0,
+      "exact": 0.9,
+      "near": 0.9875,
+      "mean_dtheta": 0.002250000000000002,
+      "mean_deps": 0.0,
+      "coverage_2sigma": null
+    },
+    "medium": {
+      "n": 80,
+      "missing": 0,
+      "exact": 0.775,
+      "near": 0.95,
+      "mean_dtheta": 0.005500000000000005,
+      "mean_deps": 0.025,
+      "coverage_2sigma": null
+    },
+    "hard": {
+      "n": 80,
+      "missing": 0,
+      "exact": 0.6125,
+      "near": 0.75,
+      "mean_dtheta": 0.014000000000000012,
+      "mean_deps": 0.2,
+      "coverage_2sigma": null
+    },
+    "overall": 0.8562500000000001
+  },
+  "inverse": {
+    "easy": {
+      "n": 80,
+      "missing": 0,
+      "exact": 1.0,
+      "near": 1.0,
+      "mean_dtheta": 0.0,
+      "mean_deps": 0.0,
+      "coverage_2sigma": 1.0
+    },
+    "medium": {
+      "n": 80,
+      "missing": 0,
+      "exact": 1.0,
+      "near": 1.0,
+      "mean_dtheta": 0.0,
+      "mean_deps": 0.0,
+      "coverage_2sigma": 1.0
+    },
+    "hard": {
+      "n": 80,
+      "missing": 0,
+      "exact": 0.9875,
+      "near": 1.0,
+      "mean_dtheta": 0.0002500000000000002,
+      "mean_deps": 0.0,
+      "coverage_2sigma": 0.9875
+    },
+    "overall": 1.0
+  },
+  "calibration": {
+    "calibration": {
+      "alpha_eff": 85.0,
+      "theta_floor": 0.002,
+      "eps_floor": 0.05,
+      "w0w1_floor": 0.01
+    },
+    "cal_val_score": {
+      "easy": {
+        "n": 40,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "medium": {
+        "n": 40,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "hard": {
+        "n": 40,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "overall": 1.0
+    },
+    "cal_val_mean_theta_sigma": 0.002000000000000001,
+    "cal_val_mean_eps_sigma": 0.05000000000000001,
+    "cal_val_mean_w0w1_sigma": 0.01
+  },
+  "misses": [
+    {
+      "id": "syn_0208",
+      "level": "hard",
+      "profile": "miscalibrated",
+      "true": "th1.00_w0.9_xi10_eps10",
+      "pred": "th1.02_w0.9_xi10_eps10",
+      "near": true,
+      "true_in_stage2": false,
+      "nll0": 237743.77147703338,
+      "nll1": 289056.64440602425
+    }
+  ]
+}

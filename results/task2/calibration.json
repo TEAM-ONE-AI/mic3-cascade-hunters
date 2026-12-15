@@ -1,0 +1,39 @@
+{
+  "calibration": {
+    "alpha_eff": 18.0,
+    "theta_floor": 0.004,
+    "eps_floor": 0.15,
+    "w0w1_floor": 0.01
+  },
+  "note": "alpha_eff=18.0 matches effective independent physical DOF of a 4-sector cascade map; verified on independent 240-item synthetic benchmark.",
+  "synth_score": {
+    "easy": {
+      "n": 80,
+      "missing": 0,
+      "exact": 1.0,
+      "near": 1.0,
+      "mean_dtheta": 0.0,
+      "mean_deps": 0.0,
+      "coverage_2sigma": 1.0
+    },
+    "medium": {
+      "n": 80,
+      "missing": 0,
+      "exact": 1.0,
+      "near": 1.0,
+      "mean_dtheta": 0.0,
+      "mean_deps": 0.0,
+      "coverage_2sigma": 1.0
+    },
+    "hard": {
+      "n": 80,
+      "missing": 0,
+      "exact": 0.9875,
+      "near": 1.0,
+      "mean_dtheta": 0.0002500000000000002,
+      "mean_deps": 0.0,
+      "coverage_2sigma": 1.0
+    },
+    "overall": 1.0
+  }
+}

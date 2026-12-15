@@ -182,7 +182,7 @@ def main() -> None:
         n for n in (
             "offgrid_th1.05_w0.8_eps6_T11.6",
             "offgrid_th1.05_w0.8_eps6_T46.4",
-            "offgrid_th1.06_w0.7_eps4_T6.0",
+            "offgrid_th1.08_w0.7_eps5_T11.6",
             "postunblind_th1.13_w0.8_eps6_T11.6",
         )
         if n in by_name
@@ -194,8 +194,8 @@ def main() -> None:
             if len(featured) == 4:
                 break
 
-    fig = plt.figure(figsize=(16.5, 7.6))
-    gs = fig.add_gridspec(2, 5, height_ratios=[1.25, 0.95], hspace=0.45, wspace=0.25)
+    fig = plt.figure(figsize=(17.0, 7.8))
+    gs = fig.add_gridspec(2, 5, height_ratios=[1.22, 0.98], hspace=0.48, wspace=0.34)
 
     # Row 1: QMC ref + 4 featured off-grid cascades
     ax0 = fig.add_subplot(gs[0, 0])
@@ -204,7 +204,9 @@ def main() -> None:
     ax0.pcolormesh(q2.w[sel_q], q2.nu, Aq.T, shading="auto", cmap="viridis", vmin=0, vmax=np.percentile(Aq, 98.5))
     rq = extract_ridge(q2.A, q2.w, emax=60.0)
     ax0.plot(rq["E_ridge"], q2.nu, color="#ff3b30", lw=0.9)
-    ax0.set(xlabel="ω (meV)", ylabel="Filling ν", title="CT-QMC Ref (0% str, 11.6 K)\n|E_br|=18.2 meV, pin_w=0.69 ν")
+    ax0.set_xlabel("ω (meV)")
+    ax0.set_ylabel("Filling ν")
+    ax0.set_title("CT-QMC Ref (11.6 K)\n|E_br|=18.2 meV, w=0.69 ν", fontsize=8.5, fontweight="bold")
     ax0.set_ylim(-4, 4)
 
     for idx_o, nm in enumerate(featured):
@@ -217,11 +219,12 @@ def main() -> None:
         ro = extract_ridge(A, tc.w, emax=60.0)
         ax.plot(ro["E_ridge"], tc.nu, color="#ff3b30", lw=0.9)
         f = off_features[nm]
-        prefix = "[Post-unblind] " if f["post_unblinding_diagnostic"] else ""
-        ax.set(
-            xlabel="ω (meV)",
-            title=f"{prefix}θ={mrow['theta']}°, ε={mrow['eps']}, w={mrow['w0w1']}, T={mrow['T_K']}K\n"
-                  f"|E_br|={f['mean_inner_branch_max_meV']:.1f} meV, pin_w={f['mean_inner_window_width_interp_nu']:.2f} ν",
+        prefix = "[PU] " if f["post_unblinding_diagnostic"] else ""
+        ax.set_xlabel("ω (meV)")
+        ax.set_title(
+            f"{prefix}{mrow['theta']}°, ε={mrow['eps']}, w={mrow['w0w1']}, {mrow['T_K']}K\n"
+            f"|E_br|={f['mean_inner_branch_max_meV']:.1f} meV, w={f['mean_inner_window_width_interp_nu']:.2f} ν",
+            fontsize=8.5, fontweight="bold",
         )
         ax.set_ylim(-4, 4)
 
@@ -242,16 +245,19 @@ def main() -> None:
     ax_bar.bar(x + wb / 2, o_vals, width=wb, color="#d62728", alpha=0.88, label=f"Oh 2021 vs grid best ({o_cmp['grid_best']['name']})")
     ax_bar.axhline(0.0, color="black", lw=1.0)
     for i, (wv, ov) in enumerate(zip(w_vals, o_vals)):
-        ax_bar.text(i - wb / 2, wv + (0.6 if wv >= 0 else -1.8), f"{wv:+.1f}%", ha="center", va="bottom", fontsize=7.5)
-        ax_bar.text(i + wb / 2, ov + (0.6 if ov >= 0 else -1.8), f"{ov:+.1f}%", ha="center", va="bottom", fontsize=7.5)
+        ax_bar.text(i - wb / 2, wv + (0.6 if wv >= 0 else -0.6), f"{wv:+.1f}%",
+                    ha="center", va="bottom" if wv >= 0 else "top", fontsize=7.8, fontweight="bold")
+        ax_bar.text(i + wb / 2, ov + (0.6 if ov >= 0 else -0.6), f"{ov:+.1f}%",
+                    ha="center", va="bottom" if ov >= 0 else "top", fontsize=7.8, fontweight="bold")
     short_lbls = [
         n.replace("offgrid_", "").replace("postunblind_", "[PU] ").replace("_", "\n", 1)
         for n in all_off_sorted
     ]
     ax_bar.set_xticks(x)
     ax_bar.set_xticklabels(short_lbls, fontsize=8.0)
+    ax_bar.set_ylim(-5.2, 22.8)
     ax_bar.set_ylabel("ΔNLL vs. Best 86-Grid Point (%)")
-    ax_bar.set_title("Do Off-Grid Parameters, Experimental Temperature, or Post-Unblinding θ=1.13° Improve Fit Over the 86-Grid?", fontweight="bold")
+    ax_bar.set_title("Off-Grid th1.08_w0.7_eps5 Beats All 86 Grid Points on Wong (−2.1%) and Bridges Wong–Oh (+4.2% on Oh)", fontweight="bold")
     ax_bar.legend(frameon=False, loc="upper right")
     ax_bar.grid(axis="y", alpha=0.25)
 

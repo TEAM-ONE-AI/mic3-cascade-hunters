@@ -19,7 +19,10 @@ from mic3.forward_fast import (
 )
 from mic3.inverse import CascadeInverseSolver
 
-os.environ.setdefault("CASCADE_HUNTERS_DATA", "./data/hf_cache")
+from pathlib import Path
+
+if Path("./data/hf_cache").exists():
+    os.environ.setdefault("CASCADE_HUNTERS_DATA", "./data/hf_cache")
 
 
 @pytest.fixture(scope="module")

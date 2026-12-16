@@ -29,7 +29,8 @@ from mic3.blind_fit import load_experiment_blind
 from mic3.forward_fast import CascadeBank, _GH_W, _GH_X, render_multiscale_nb
 from mic3.qmc import load_qmc_cascade
 
-os.environ.setdefault("CASCADE_HUNTERS_DATA", "./data/hf_cache")
+if Path("./data/hf_cache").exists():
+    os.environ.setdefault("CASCADE_HUNTERS_DATA", "./data/hf_cache")
 FIG_DIR = Path("results/figures")
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 

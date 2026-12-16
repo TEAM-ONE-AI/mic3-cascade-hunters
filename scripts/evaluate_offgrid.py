@@ -24,7 +24,8 @@ from mic3.features import extract_all_features, extract_ridge
 from mic3.forward_fast import CascadeBank
 from mic3.qmc import load_qmc_cascade
 
-os.environ.setdefault("CASCADE_HUNTERS_DATA", "./data/hf_cache")
+if Path("./data/hf_cache").exists():
+    os.environ.setdefault("CASCADE_HUNTERS_DATA", "./data/hf_cache")
 
 
 def load_offgrid_npz(npz_path: Path) -> tuple[dict, TheoryCascade]:

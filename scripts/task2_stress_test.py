@@ -34,7 +34,8 @@ from cascade_hunters.io import mirrored
 from mic3.forward_fast import CascadeBank
 from mic3.inverse import CascadeInverseSolver, NuisanceConfig, PosteriorCalibration
 
-os.environ.setdefault("CASCADE_HUNTERS_DATA", "./data/hf_cache")
+if Path("./data/hf_cache").exists():
+    os.environ.setdefault("CASCADE_HUNTERS_DATA", "./data/hf_cache")
 _SOLVER: CascadeInverseSolver | None = None
 
 

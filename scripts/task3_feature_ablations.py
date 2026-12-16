@@ -42,7 +42,8 @@ from mic3.forward_fast import (
 from mic3.inverse import CascadeInverseSolver, NuisanceConfig
 from mic3.qmc import load_qmc_cascade
 
-os.environ.setdefault("CASCADE_HUNTERS_DATA", "./data/hf_cache")
+if Path("./data/hf_cache").exists():
+    os.environ.setdefault("CASCADE_HUNTERS_DATA", "./data/hf_cache")
 _BANK: CascadeBank | None = None
 
 

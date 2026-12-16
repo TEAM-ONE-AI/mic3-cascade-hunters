@@ -113,7 +113,13 @@ def main() -> None:
     env["OMP_NUM_THREADS"] = str(args.nproc)
     env["NUMBA_NUM_THREADS"] = str(args.nproc)
 
-    sweep_py = Path("data/vendor/tbg-ipt/src/sweep.py").resolve()
+    tbg_root = Path(os.environ.get("TBG_IPT_DIR", "data/vendor/tbg-ipt"))
+    sweep_py = (tbg_root / "src/sweep.py").resolve()
+    if not sweep_py.exists():
+        raise FileNotFoundError(
+            f"tbg-ipt solver not found at {sweep_py}. Clone https://github.com/omniscale-ai/tbg-ipt "
+            "and set TBG_IPT_DIR=/path/to/tbg-ipt."
+        )
     cmd = [
         sys.executable,
         str(sweep_py),

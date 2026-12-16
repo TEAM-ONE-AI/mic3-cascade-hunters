@@ -10,7 +10,7 @@
 - **Visual:** Show **`hero1_problem_overview.png`** (full width; animate a left-to-right spotlight sweep across CT-QMC → DMFT+IPT → Warped Pseudo-Experiment → Real STM Wong 2020 → Pinning Hierarchy).
 - **On-screen title:** *Cascade Hunters: Inverting the Simulator, Finding the Missing Physics*
 - **Voiceover:**
-  > "Magic-angle twisted bilayer graphene produces dramatic spectroscopic cascades—bright peaks pinned at zero energy that repeatedly jump and reset at every integer electron filling. To read microscopic parameters directly from scanning tunneling spectra, we have to cross two gaps: instrument distortions between theory and measurement, and solver approximations between simplified models and nature."
+  > "In magic-angle twisted bilayer graphene, localized flat-band $f$-electrons hybridize with dispersive Dirac $c$-electrons—the Song–Bernevig topological heavy fermion picture—creating spectroscopic cascades that pin at zero energy and reset at every integer filling. Reading microscopic parameters from scanning tunneling spectra requires crossing two gaps: instrument distortions in the simulator, and missing physics between simplified models and nature."
 
 ---
 
@@ -18,7 +18,7 @@
 - **Visual:** Show **`hero2_task2_performance_calibration.png`** (highlight Panel A bar chart first, then Panel B calibration curve, then Panel C test separation histogram).
 - **On-screen callout badge:** **`1.000` Held-Out Dev (`60/60` exact) | `240/240` Synthetic | `100%` Non-Floor Unseen σ**
 - **Voiceover:**
-  > "For Task 2, we built a Numba-accelerated Bayesian forward-model inverse solver that matches the official STM simulator to machine precision, analytically cancels tip glitches using the setpoint current, and profiles smooth tunneling backgrounds. Calibrated strictly on independent synthetic data with zero leakage from dev, it scores a perfect **1.000—sixty out of sixty exact hits**—on held-out dev, beating the 0.833 baseline and our 0.983 feature-ML ablation."
+  > "Starting from a unified cascade feature space across theory and experiment, our synthetic-trained feature-ML model jumps from the 0.833 baseline to **0.983** on held-out dev. To reach **1.000**, we built a Numba-accelerated Bayesian forward-model inverse solver matching the STM simulator to machine precision, analytically cancelling tip glitches via the setpoint current and profiling smooth tunneling backgrounds. With zero leakage from dev, it recovers **60 out of 60 exact hits** on held-out dev and **240 out of 240** on synthetic data."
   > *(Pause 0.5s while pointing to Panel B)*
   > "To verify uncertainty where errors actually happen, we tested 200 unseen off-grid and withheld-node cascades: 100% of posteriors widen off the floor, hitting 100% 95%-coverage on withheld nodes while honestly exposing mild dielectric under-dispersion across coarse grid gaps."
 
@@ -37,7 +37,7 @@
 - **Visual:** Show **`hero4_missing_physics_residuals_and_extensions.png`** (focus on the dark blue zero-bias dip in Wong & Oh vs. the bright red Kondo ridge in CT-QMC, then highlight the green bars doubling held-out CV correlation on the right).
 - **On-screen callout badge:** **Real STM `EF = −0.52 / −0.55` vs. CT-QMC `+1.18` | `+Pseudogap` Doubles Held-Out CV `r`**
 - **Voiceover:**
-  > "So why does our solver hit 1.000 on synthetic maps yet only 0.45 to 0.65 correlation on real graphene? Residual maps reveal an unmistakable **opposite-sign zero-bias failure**: symmetric CT-QMC has stronger Kondo pinning than IPT—a bright red ridge—whereas every real STM map shows a deep blue zero-bias deficit plus strong particle-hole asymmetry. Adding just three constrained parameters—a zero-bias pseudogap and strain shift—**doubles zero-refit held-out correlation** on Wong and Oh."
+  > "So why does our solver hit 1.000 on synthetic data yet only 0.45 to 0.65 correlation on real graphene? Residual maps prove that **even the most accurate zero-strain symmetric solver—CT-QMC—misses IPT in the opposite direction of nature**: CT-QMC shows a bright red zero-bias Kondo ridge (`+1.18`), whereas every real STM map shows a deep blue zero-bias deficit (`−0.52` to `−0.55`) plus strong particle-hole asymmetry. Adding just three constrained parameters—a zero-bias pseudogap and strain shift—**doubles zero-refit held-out correlation** on Wong and Oh."
 
 ---
 

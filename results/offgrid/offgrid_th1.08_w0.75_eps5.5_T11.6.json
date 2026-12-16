@@ -1,0 +1,14 @@
+{
+  "npz": "results/offgrid/offgrid_th1.08_w0.75_eps5.5_T11.6.npz",
+  "n_converged": 36,
+  "n_total": 39,
+  "nu_max": 3.8,
+  "name": "offgrid_th1.08_w0.75_eps5.5_T11.6",
+  "theta": 1.08,
+  "eps": 5.5,
+  "w0w1": 0.75,
+  "T_K": 11.6,
+  "terms": "lmf",
+  "post_unblinding_diagnostic": false,
+  "elapsed_s": 288.8
+}

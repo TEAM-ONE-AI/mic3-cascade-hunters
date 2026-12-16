@@ -53,20 +53,50 @@
     "hard": {
       "n": 80,
       "missing": 0,
-      "exact": 0.9875,
+      "exact": 1.0,
       "near": 1.0,
-      "mean_dtheta": 0.0002500000000000002,
+      "mean_dtheta": 0.0,
       "mean_deps": 0.0,
-      "coverage_2sigma": 0.9875
+      "coverage_2sigma": 1.0
     },
     "overall": 1.0
   },
   "calibration": {
     "calibration": {
-      "alpha_eff": 85.0,
-      "theta_floor": 0.002,
-      "eps_floor": 0.05,
+      "alpha_eff": 18.0,
+      "theta_floor": 0.004,
+      "eps_floor": 0.15,
       "w0w1_floor": 0.01
+    },
+    "synth_score": {
+      "easy": {
+        "n": 80,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "medium": {
+        "n": 80,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "hard": {
+        "n": 80,
+        "missing": 0,
+        "exact": 1.0,
+        "near": 1.0,
+        "mean_dtheta": 0.0,
+        "mean_deps": 0.0,
+        "coverage_2sigma": 1.0
+      },
+      "overall": 1.0
     },
     "cal_val_score": {
       "easy": {
@@ -98,21 +128,9 @@
       },
       "overall": 1.0
     },
-    "cal_val_mean_theta_sigma": 0.002000000000000001,
-    "cal_val_mean_eps_sigma": 0.05000000000000001,
+    "cal_val_mean_theta_sigma": 0.004000416666666669,
+    "cal_val_mean_eps_sigma": 0.14999999999999997,
     "cal_val_mean_w0w1_sigma": 0.01
   },
-  "misses": [
-    {
-      "id": "syn_0208",
-      "level": "hard",
-      "profile": "miscalibrated",
-      "true": "th1.00_w0.9_xi10_eps10",
-      "pred": "th1.02_w0.9_xi10_eps10",
-      "near": true,
-      "true_in_stage2": false,
-      "nll0": 237743.77147703338,
-      "nll1": 289056.64440602425
-    }
-  ]
+  "misses": []
 }

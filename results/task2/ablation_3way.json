@@ -82,9 +82,9 @@
       "hard": {
         "n": 80,
         "missing": 0,
-        "exact": 0.9875,
+        "exact": 1.0,
         "near": 1.0,
-        "mean_dtheta": 0.0002500000000000002,
+        "mean_dtheta": 0.0,
         "mean_deps": 0.0,
         "coverage_2sigma": 1.0
       },

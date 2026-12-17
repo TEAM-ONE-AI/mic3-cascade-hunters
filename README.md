@@ -1,4 +1,8 @@
 # TEAM ONE — Cascade Hunters: Teaching AI to Read Magic-Angle Graphene
+
+[![Code license: AGPL v3](https://img.shields.io/badge/license-AGPL_v3-blue.svg)](LICENSE)
+[![Content license: CC BY-SA 4.0](https://img.shields.io/badge/content-CC_BY--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
+
 **MIC Hackathon 3 — Challenge 2.3**
 
 Read our 2-page scientific report in **[docs/Cascade_Hunters_Report.pdf](docs/Cascade_Hunters_Report.pdf)**, explore the interactive walkthrough in **[notebooks/reproduce.ipynb](notebooks/reproduce.ipynb)**, and inspect our final scored predictions in **[submissions/submission.csv](submissions/submission.csv)**.

@@ -89,6 +89,6 @@ OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 python scripts/task2_stress_test.py
 - `src/mic3/` — Core package (`qmc.py`, `features.py`, `forward_fast.py`, `inverse.py`, `feature_model.py`, `blind_fit.py`, `mlflow_utils.py`)
 - `scripts/` — Reproducible scripts for Tasks 1–3, off-grid `tbg-ipt` sweeps, leak-free CV, 200-map calibration, feature/pseudogap ablations, and figures
 - `results/` — Saved quantitative JSON/CSV metrics, off-grid convergence metadata, and per-task figures (`results/figures/fig1..fig8.png`)
-- `submissions/` — Validated 240-row test submission ([submission.csv](submissions/submission.csv)) and held-out `dev` predictions ([dev_predictions.csv](submissions/dev_predictions.csv))
+- `submissions/` — Validated 240-row test submission ([submission.csv](submissions/submission.csv)) and held-out `dev` predictions ([dev_predictions.csv](submissions/dev_predictions.csv)); Task 3 blind fits of the real maps, one row per dataset and panel ([task3_real_fits.csv](submissions/task3_real_fits.csv), made by `scripts/make_task3_csv.py`: best grid point and posterior standard deviations)
 - `tests/` — Pytest unit and physics verification suite (`test_features_qmc.py`, `test_inverse.py`)
 - `notebooks/reproduce.ipynb` — End-to-end interactive summary notebook

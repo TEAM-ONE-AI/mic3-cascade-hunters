@@ -1,110 +1,167 @@
-\documentclass[9.5pt]{article}
-\usepackage[letterpaper,top=0.38in,bottom=0.38in,left=0.52in,right=0.52in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{helvet}
-\renewcommand{\familydefault}{\sfdefault}
-\usepackage{amsmath,amssymb}
+% Cascade Hunters: 2-page summary for MIC Hackathon 3, Challenge 2.3 (Team One).
+% Build:  cd docs && lualatex report.tex   (needs the Geist, Geist Mono and Newsreader fonts installed)
+% Figures: .venv/bin/python scripts/make_report_figures.py
+\documentclass[9pt]{extarticle}
+\usepackage[letterpaper,top=0.5in,bottom=0.5in,left=0.6in,right=0.6in]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\usepackage{unicode-math}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{multicol}
 \usepackage{xcolor}
 \usepackage{microtype}
-\usepackage[colorlinks=true,urlcolor=teal,linkcolor=navy]{hyperref}
+\usepackage{calc}
+\usepackage[hidelinks]{hyperref}
 
-\definecolor{navy}{HTML}{102837}
-\definecolor{teal}{HTML}{0E6B6E}
-\definecolor{softbg}{HTML}{F3F7FA}
-\definecolor{slate}{HTML}{334155}
+% ------------------------------------------------------------ Team One tokens (Paper theme)
+\definecolor{paper}{HTML}{F4F2EC}
+\definecolor{ink}{HTML}{0E110F}
+\definecolor{inkmuted}{HTML}{565C58}
+\definecolor{rule}{HTML}{D6D2C7}
+\definecolor{green}{HTML}{1F5A3D}
+\definecolor{greentint}{HTML}{DDE7DF}
+\pagecolor{paper}
+\color{ink}
+
+\setmainfont{Geist}
+\setmathfont{Latin Modern Math}
+\newfontfamily\serif{Newsreader 16pt}
+\newcommand{\serifit}{\serif\itshape}
+\newfontfamily\mono{Geist Mono}
+\newfontfamily\monomed{Geist Mono Medium}
 
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{2.8pt}
+\setlength{\parskip}{2.6pt}
+\setlength{\columnsep}{0.26in}
 \pagestyle{empty}
 
-\makeatletter
-\renewcommand\section{\@startsection{section}{1}{\z@}{-7pt}{2.5pt}{\normalfont\fontsize{10.5}{12}\bfseries\color{navy}}}
-\makeatother
+% the brand corner: a line stepping down and right
+\newcommand{\cornermark}{\textcolor{green}{\rule{0.7pt}{0.62em}\kern-0.7pt\rule{0.5em}{0.7pt}}}
+% section label (mono, green number, muted word) + serif heading
+\newcommand{\sect}[3]{%
+  \par\vspace{5pt}\needspace{4\baselineskip}%
+  {\fontsize{7}{8}\monomed\cornermark\hspace{4pt}\textcolor{green}{#1}\hspace{3pt}\textcolor{inkmuted}{— \MakeUppercase{#2}}}\par
+  \vspace{1pt}{\fontsize{12.5}{14}\serif #3}\par\vspace{1pt}}
+\providecommand{\needspace}[1]{}
+% key result: green corner along the full left and bottom edges, green-tint field
+\newcommand{\keyresult}[1]{%
+  \par\noindent\begingroup\setlength{\fboxsep}{0pt}%
+  \sbox0{\colorbox{greentint}{\parbox{\linewidth-1.4pt}{\vspace{6pt}\hspace*{8pt}%
+    \parbox{\linewidth-16pt}{#1}\vspace{6pt}}}}%
+  \textcolor{green}{\rule[-\dp0]{1.4pt}{\ht0+\dp0}}\usebox0\par\nointerlineskip
+  \noindent\textcolor{green}{\rule{\linewidth}{1.4pt}}\endgroup\par}
+\newcommand{\figcap}[2]{{\fontsize{7.3}{9}\selectfont{\mono FIG.~#1}\hspace{5pt}\textcolor{inkmuted}{#2}\par}}
+\newcommand{\verify}[1]{\textcolor{green}{\mono[VERIFY: #1]}}
+\newcommand{\wratio}{w_0/w_1}
 
 \begin{document}
-\fontsize{8.3}{9.9}\selectfont
+\fontsize{8.4}{10.5}\selectfont
 
-% ==================== PAGE 1 ====================
-\noindent\colorbox{navy}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
-  \vspace{4pt}
-  {\color{white}\fontsize{13.5}{15.5}\bfseries Cascade Hunters: Teaching AI to Read Magic-Angle Graphene}\hfill
-  {\fontsize{10.0}{12}\bfseries\color{yellow!65!white}TEAM ONE}\par\vspace{2pt}
-  {\fontsize{8.3}{10}\color{gray!25!white}MIC Hackathon 3 --- Challenge 2.3 \quad|\quad Approach, Results \& Scientific Findings}\hfill
-  {\fontsize{8.3}{10}\href{https://github.com/edudc/mic3-cascade-hunters}{\color{cyan!35!white}\texttt{github.com/edudc/mic3-cascade-hunters}}}
-  \vspace{3.5pt}
-}}
+% ============================================================ header
+\noindent
+\begin{minipage}[b]{0.86\textwidth}
+  {\fontsize{7}{8}\monomed\textcolor{inkmuted}{MICROSCOPY HACKATHON 3 · CHALLENGE 2.3 · TEAM ONE}}\par\vspace{5pt}
+  {\fontsize{19}{21}\serif Cascade Hunters: reading twist angle, screening and\\[1pt] corrugation from STM cascade maps}\par\vspace{5pt}
+  {\fontsize{10}{12.5}\serifit We fit the challenge's own measurement model to each map, then use the misfit on real data to locate missing physics.}\par\vspace{4pt}
+  {\fontsize{7.3}{9}\mono\href{https://github.com/edudc/mic3-cascade-hunters}{\textcolor{green}{github.com/edudc/mic3-cascade-hunters}}}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.11\textwidth}\raggedleft
+  \includegraphics[width=0.62in]{brand/team-one-logo.png}
+\end{minipage}\par
+\vspace{6pt}{\color{rule}\rule{\textwidth}{0.5pt}}\par\vspace{6pt}
+
+\keyresult{%
+{\fontsize{7}{8}\monomed\textcolor{inkmuted}{SUMMARY}}\par\vspace{2pt}
+Scanning tunneling microscopy (STM) maps of magic-angle twisted bilayer graphene encode three model parameters: the twist angle $\theta$, the dielectric screening $\varepsilon$ and the lattice corrugation ratio $\wratio$. We recover them by fitting the challenge simulator, including its instrument distortions, to each map and ranking all 86 simulated parameter sets by likelihood. On the 60 labelled held-out development maps this gives a challenge score of 1.000 (60 of 60 exact) against 0.833 for the official baseline. On real STM data the same blind fits reproduce one published twist angle and miss another by 0.05°, and the residuals show less spectral weight at zero bias than the theory predicts.}
 
 \vspace{4pt}
-\noindent\colorbox{softbg}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
-  \fontsize{8.3}{9.9}\selectfont
-  \textbf{\color{teal}Summary.} We recover \textbf{60 out of 60 exact matches (1.000 score)} on the held-out development benchmark (vs.\ 0.833 baseline) by inverting the exact microscope measurement model rather than relying solely on black-box pattern recognition. Applying the same solver blindly to real magic-angle graphene experiments---together with \textbf{18 new off-grid physics simulations} and residual diagnostics---shows that (1)~coarse spacing in the provided theory library caused much of the apparent disagreement between two measurements of the same device (Wong~2020 and Oh~2021), and (2)~real graphene exhibits a dip at zero energy where both simplified theory and gold-standard quantum Monte Carlo predict a peak, pointing directly to missing zero-energy physics in current models.
-}}
+\begin{multicols}{2}
 
-\section*{1. The Problem in Plain Language}
-When two atom-thin sheets of carbon (graphene) are stacked and rotated by a tiny ``magic'' twist angle near $1.05^\circ$, electrons slow down dramatically and begin to repel one another strongly. A scanning tunneling microscope (STM) probes this behavior by sweeping voltage to add electrons one by one and recording the energy spectrum at each density. Stacking those spectra side by side creates a characteristic 2D ``cascade'' image: bright peaks linger near zero energy and jump periodically whenever each moir\'e cell gains another electron.
+% ============================================================ 01
+\sect{01}{Problem}{What we infer}
+An STM cascade map stacks differential-conductance (d$I$/d$V$) spectra measured at increasing gate voltage. As electrons fill the flat moiré bands, the spectral peaks lock to the Fermi level and jump back at each integer filling $\nu$, a pattern called a cascade~[1]. The challenge provides 86 simulated maps from dynamical mean-field theory with an iterated-perturbation-theory solver (DMFT+IPT) on a grid of $\theta$ (1.00° to 1.10°), $\varepsilon$ and $\wratio$. It adds six maps from the more accurate continuous-time quantum Monte Carlo solver (CT-QMC)~[4], and pseudo-experiments that pass simulated maps through gate miscalibration, tip effects, broadening and noise.
 
-Three hidden material parameters shape each cascade: the \textbf{twist angle ($\theta$)} between sheets, the \textbf{dielectric screening ($\varepsilon$)} controlling how strongly the surrounding insulator weakens electron repulsion, and the \textbf{corrugation ratio ($w_0/w_1$)} describing out-of-plane buckling. The challenge asks us to: (1)~quantify how simplified theory (DMFT+IPT), gold-standard quantum Monte Carlo (CT-QMC), and real experiments compare; (2)~recover $(\theta, \varepsilon, w_0/w_1)$ with calibrated uncertainties from noisy, distorted pseudo-experiments; and (3)~fit real graphene measurements blindly to understand what the theory captures and what it misses.
+The three tasks are to compare IPT, CT-QMC and experiment; to recover $(\theta, \varepsilon, \wratio)$ with calibrated uncertainties from pseudo-experiments; and to fit real maps blindly, checking published twist angles only afterwards. The official score is the near-hit rate weighted 1\,:\,2\,:\,3 over easy, medium and hard maps. A near hit requires $|\Delta\theta| \le 0.02°$, $|\Delta\varepsilon| \le 1$ and the correct $\wratio$.
 
-\section*{2. Our Approach \& Why Exact Forward Inversion Hits the Bayes Ceiling}
-Simple image correlation (the 0.833 baseline) works well when spectra are clean, but fails whenever realistic microscope artifacts appear: stretched or shifted gate voltages, tilted energy scales, background curvature, broadening, or sudden tip glitches.
+% ============================================================ 02
+\sect{02}{Method}{Inverting the simulator}
+The official baseline correlates a map with the clean simulated maps, which fails when the instrument stretches, shifts or blurs it. The pseudo-experiments come from a known measurement model, so we fit that model directly instead of learning it. Our forward model reimplements the official simulator in Numba and agrees with it to better than $10^{-12}$ in a unit test.
 
-To test how far data-driven ML can go, we first built an interpretable \textbf{Feature-ML model} using physics-motivated cascade features (peak trajectories, reset positions, and energy spans) trained purely on 1,500 newly simulated distorted maps without ever touching the labeled development set. That alone jumped from \textbf{0.833 to 0.983} on held-out \texttt{dev}.
+For each map the solver removes tip glitches using the tunneling current recorded at the setpoint and fits a smooth background in closed form inside a robust (Huber) likelihood. It aligns all 86 candidates coarsely, optimises the calibration parameters of the leading candidates and checks their grid neighbours. The final likelihoods give candidate probabilities and error bars.
 
-We then asked a deeper question: \emph{can any model systematically beat inverting the measurement process itself?} For the simulated benchmark, the physics of how the microscope distorts a clean spectrum is known. By decision theory, maximizing the exact likelihood of the known generative model reaches the \textbf{Bayes ceiling}---meaning no black-box neural network or tree model trained on finite examples can systematically beat exact inversion, provided our fast forward model matches the simulator accurately and the optimizer avoids local traps. We therefore built a four-stage \textbf{Bayesian Forward-Model Inverse Solver} (\texttt{src/mic3/\{forward\_fast,inverse\}.py}):
-\begin{enumerate}\setlength\itemsep{1.5pt}\setlength\parskip{0pt}\setlength\topsep{2pt}
-  \item \textbf{Exact, fast forward simulation:} A Numba-accelerated forward operator reproducing the official simulator to machine precision ($<2\times 10^{-15}$ relative error), enabling thousands of evaluations per second.
-  \item \textbf{Analytical glitch \& background removal:} Using the simultaneously recorded tunneling current at the setpoint voltage cancels column-by-column tip glitches analytically and downweights corrupted lines, while smooth background drift is profiled out in closed form inside a robust (Huber) likelihood.
-  \item \textbf{Global-to-local alignment with neighbor checks:} Coarse symmetry-guided alignment screens all 86 candidate theories, followed by continuous optimization of the microscope calibration parameters, automatic checks of neighboring grid points so no fit gets stuck, and exact final likelihood scoring.
-  \item \textbf{Leak-free uncertainty calibration:} Candidate probabilities and uncertainty bars are calibrated solely on 240 independent synthetic maps---never using \texttt{dev} for tuning or calibration.
-\end{enumerate}
+We calibrate these on 240 independently simulated maps and never on the development set. As a learned comparison, we train a gradient-boosted tree model on hand-built cascade features (peak trajectories, reset positions, energy spans) from 1,500 simulated distorted maps.
 
-\vspace{-1pt}
-\begin{center}
-\fontsize{8.1}{9.6}\selectfont
-\setlength{\tabcolsep}{5.5pt}
-\begin{tabular}{@{}lcccc@{}}
+% ============================================================ 03
+\sect{03}{Benchmark}{How accurate is it?}
+On the 60 held-out development maps the solver scores 1.000 and finds the exact grid point every time (Table~1). It is also exact on all 240 independent synthetic maps. FIG.~1 shows a hard example. On the 240 unlabelled test maps the runner-up has at least 3.1 times (median 36.7 times) the negative log-likelihood (NLL) of the winner. The fits separate cleanly, but only the organisers can score test accuracy.
+
+\vspace{3pt}
+{\centering\fontsize{7.6}{9.4}\selectfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
 \toprule
-\textbf{Method (Zero Leakage from \texttt{dev})} & \textbf{Held-Out \texttt{dev} ($n=60$)} & \textbf{Synthetic ($n=240$)} & \textbf{Exact Hits (\texttt{dev})} & \textbf{$2\sigma$ Coverage} \\
+{\mono Method} & {\mono Dev score} & {\mono Dev exact} & {\mono Synthetic score} \\
 \midrule
-Official Baseline (unwarped correlation) & 0.833 & 0.856 & 43 / 60 & --- \\
-Our Feature-ML Model (trained on 1,500 synthetic) & 0.983 & 0.979 & 53 / 60 & --- \\
-\textbf{Our Bayesian Forward Inverse Solver} & \textbf{1.000} & \textbf{1.000} & \textbf{60 / 60} & \textbf{1.00} \\
+Official baseline & 0.833 & 43/60 & 0.856 \\
+Feature model (trees) & 0.983 & 53/60 & 0.979 \\
+\textcolor{green}{Inverse solver (ours)} & \textcolor{green}{1.000} & \textcolor{green}{60/60} & \textcolor{green}{1.000} \\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabular}\par}
+\vspace{2pt}
+{\fontsize{7.3}{9}\selectfont{\mono TABLE 1}\hspace{5pt}\textcolor{inkmuted}{No method saw the development labels during training or calibration. Dev: $n=60$; synthetic: $n=240$.}\par}
+\vspace{3pt}
 
-\vspace{-5pt}
-\begin{center}
-\includegraphics[height=2.35in,keepaspectratio]{../results/figures/fig3_task2_inverse_benchmark.png}\\[-2pt]
-{\fontsize{7.6}{9.0}\selectfont\color{slate}\textbf{Figure 1 (Task 2 Performance \& Reconstruction).} Top: our inverse solver reaches 1.000 on held-out \texttt{dev} and 240/240 exact on synthetic maps, with clean likelihood separation across all 240 hidden test items (minimum $3.1\times$, median $36.7\times$). Bottom: exact recovery of a heavily warped hard/mixed map, leaving only noise and tip glitches in the residual.}
-\end{center}
+Test maps come from grid points, so most error bars sit at their configured minimum. To check that they widen when the truth is missing, we run the frozen solver on 200 unseen maps: 48 with the true grid point removed and 152 from 19 off-grid simulations (the 18 runs of section 04 and one at $\theta = 1.05°$). Error bars rise above the minimum on all 200.
+
+With the true point removed, every answer is a near hit and the 90\% and 95\% intervals always cover the truth. Off the grid the near-hit rate drops to 70\%, and 95\% intervals cover the true $\varepsilon$ in only 64\% of maps (88\% for $\theta$, which is off-grid in just 8 maps; 77\% for $\wratio$). Our error bars are too narrow between simulated $\varepsilon$ values, which lie 1 to 2 units apart.
+
+% ============================================================ 04
+\sect{04}{Real data}{Does it transfer to real STM?}
+We first measure the gap between the theories. For peak-locking tolerances of 2 to 6 meV, the share of fillings at which the peak sits at the Fermi level is 0.41 to 0.73 for CT-QMC, 0.29 to 0.46 for IPT and 0.01 to 0.17 for the real maps. At one matched setting ($\theta = 1.05°$, $\varepsilon = 6$, $\wratio = 0.8$, 11.6 K), IPT overestimates the cascade branch energy by 1.84 times and the Hubbard splitting at charge neutrality by 1.96 times, and its locked window is 44\% narrower. Across five grid points the branch-energy ratio runs from 1.24 ($\varepsilon = 10$) to 2.59 ($\varepsilon = 4$), so no single factor corrects IPT.
+
+We then fit three real maps blindly: Wong 2020~[1], Oh 2021~[2] and Choi 2021~[3]. For Wong 2020 the most likely grid point has $\theta = 1.06°$, equal to the published value (posterior mean $1.052 \pm 0.031°$). For Oh 2021 the fit gives 1.08°. The published 1.13° lies outside the simulated range. The challenge describes these two datasets as the same device, yet their best fits disagree on screening ($\varepsilon = 4$ vs 6) \verify{the dataset metadata list different published angles (1.06° vs 1.13°) and heterostrain (0.2\% vs 0.4\%); confirm the same-device statement}.
+
+\end{multicols}
 
 \newpage
-% ==================== PAGE 2 ====================
-\section*{3. Validating Hidden Test Predictions \& Stress-Testing Uncertainty}
-On the 240 unlabeled test maps (\texttt{submissions/submission.csv}), every fit converges cleanly with residual errors matching the 60/60-exact \texttt{dev} distribution and strong separation between the winning candidate and its runner-up (minimum $3.1\times$, median $36.7\times$, and $203/240$ above $10\times$). Comparing the recovered test parameter distribution against the 86-point theory grid shows normal uniform sampling ($\chi^2$ $p = 0.073$) with no signs of hidden traps or stuck fits.
+\noindent\includegraphics[width=\textwidth]{figures/report_fig1_inverse.png}\par\vspace{1pt}
+\figcap{1}{(a) Challenge score on the 60 held-out development maps (solid) and 240 synthetic maps (light); look at the gap between the baseline and the two other methods. (b) A hard development map (column-normalised d$I$/d$V$ against bias and gate voltage), (c) the best-fitting forward model and (d) their difference. The root-mean-square residual is 9\% of that of the map and follows the peaks, matching the simulator's noise, which scales with the local signal (2 to 5\%).}
+\vspace{2pt}
+\begin{multicols}{2}
+The grid has no $\varepsilon = 5$ point at $\wratio = 0.7$, between the two answers. We therefore run 18 new DMFT+IPT simulations at 11.6 K covering $\theta \in \{1.04°, 1.06°, 1.08°\}$, $\varepsilon \in \{4.5, 5, 5.5\}$ and $\wratio \in \{0.70, 0.75\}$. Each run converges at 36 to 39 of 39 fillings. On Wong 2020 the new point $(1.08°, 5, 0.7)$ fits better than all 86 original points (NLL 2.1\% lower). Forcing both datasets onto one parameter set now costs 4.2\% in misfit instead of 8.2\%.
 
-Because the 86 grid points separate so cleanly on simulated maps, almost all test uncertainty bars sit at their minimum configured floors. To verify that our uncertainties genuinely expand when errors occur, we stress-tested the exact same locked solver on \textbf{200 unseen cascades} whose true parameters do not exist in the library: 48 maps with the true grid point withheld, and 152 maps generated from 19 newly simulated off-grid points. In \textbf{100\% of unseen cases}, uncertainty bars automatically widened off the floor. On withheld grid nodes, our solver achieved 100\% near-hit accuracy and \textbf{100\% coverage at the 90\% and 95\% credibility levels}. On multi-axis off-grid maps, twist angle remained well calibrated (88\% at 95\% nominal), while dielectric screening was mildly under-dispersed (64\%)---honestly highlighting that discrete-grid uncertainty alone underestimates continuous discretization error across coarse $\Delta\varepsilon = 2$ gaps.
+Held-out data do not yet confirm a shared answer: in 4-fold cross-validation over contiguous filling blocks, separate fits still predict better than a shared fit (joint root-mean-square error, RMSE, 0.73 vs 0.78), with or without the new simulations. The coarse grid explains part of the in-sample disagreement, not all of it.
 
-\section*{4. Comparing Theory Against Real Magic-Angle Graphene (Tasks 1 \& 3)}
-\textbf{Where simplified theory diverges from gold-standard theory (Task 1).} Measuring ridge trajectories, zero-energy peak widths, reset points, and energy spans across all 86 IPT maps, 6 CT-QMC references, and 9 real datasets reveals a clean hierarchy that holds across every threshold ($2$--$6$\,meV): relative to CT-QMC at matched settings, fast IPT stretches energy scales by \textbf{1.84--1.96$\times$} and narrows zero-energy pinned windows by \textbf{44\%}, while real STM spectra show far weaker zero-energy pinning than \emph{either} theory model.
+% ============================================================ 05
+\sect{05}{Physics}{What is the theory missing?}
+Fits to real maps are far weaker than fits to simulated ones (in-sample $r = 0.45$, 0.46 and 0.65 for Wong, Oh and Choi). FIG.~2 shows why, after subtracting the best IPT fit from each map. Within 4 mV of zero bias the mean residual is negative for all three real maps ($-0.52$, $-0.55$ and $-0.37$ in column-normalised units). The samples therefore carry less spectral weight at the Fermi level than IPT predicts. The CT-QMC map, fitted the same way, has the opposite sign ($+1.18$). The real residuals are also electron-hole asymmetric: the antisymmetric part holds 12 to 46\% of their variance, against 1.5\% for CT-QMC.
 
-\textbf{Blind real-experiment fits \& 18 new off-grid simulations (Task 3 + Stretch Goal).} Running our inverse solver strictly blindly on real STM maps---keeping published twist angles completely hidden until after fitting---recovers Wong~2020's twist angle accurately ($1.06^\circ$ vs.\ published $1.06^\circ$). However, on the original 86-point library, two measurements of the \textbf{same device} (Wong~2020 at $\sim 6$\,K and Oh~2021 at $0.25$\,K) appeared to disagree on dielectric screening ($\varepsilon = 4$ vs.\ $6$). Checking the grid revealed that odd screening values ($\varepsilon = 5$) were missing at $w_0/w_1 = 0.7$.
+\keyresult{%
+{\fontsize{7}{8}\monomed\textcolor{inkmuted}{KEY RESULT}}\par\vspace{2pt}
+{\fontsize{11.5}{13.5}\serif Held-out $r$: 0.18 $\rightarrow$ 0.45 (Wong), 0.28 $\rightarrow$ 0.51 (Oh), no gain on Choi}}
 
-We therefore ran \textbf{18 new off-grid DMFT+IPT simulations} spanning $\theta \in \{1.04^\circ, 1.06^\circ, 1.08^\circ\}$, $\varepsilon \in \{4.5, 5.0, 5.5\}$, and $w_0/w_1 \in \{0.70, 0.75\}$ (36--39/39 converged fillings each). Both independent measurements immediately converged toward a shared basin around $\varepsilon \approx 5.0\text{--}5.5$ and $w_0/w_1 = 0.7$: our new off-grid $\varepsilon = 5$ simulation \textbf{beat all 86 original grid points on Wong~2020 ($-2.1\%$ error)} and cut the shared Wong--Oh fitting penalty in half. Leak-free 4-fold cross-validation on contiguous held-out filling blocks confirmed that adding the off-grid points improves shared-parameter models, while allowing experiment-specific screening still predicts held-out regions slightly better---showing that coarse grid spacing explains roughly half of the apparent discrepancy, with genuine temperature and local-strain differences likely accounting for the rest. Masking individual spectral regions further proved \emph{which features drive each parameter}: removing high-energy branches ($|V|>25$\,mV) breaks $\varepsilon$ identification, while removing integer-filling reset regions collapses $w_0/w_1$.
+To test whether this is structure rather than noise, we add three parameters to the fitted model, two for a zero-bias dip (a pseudogap) and one for an electron-hole shift, and score them on held-out filling blocks. RMSE falls by 15\% for Wong 2020 and 18\% for Oh 2021. Choi 2021 does not improve (0.52 to 0.51, RMSE 6\% lower), and the electron-hole term alone does not help (Oh: 0.28 to 0.24). The data point to a mechanism that removes spectral weight at the Fermi level, such as a pseudogap or symmetry-broken order \verify{cite STM evidence for zero-bias suppression in twisted bilayer graphene}. CT-QMC puts more weight there than IPT, not less, so a better solver alone is unlikely to close the gap. We have not fitted CT-QMC to real maps to test this directly.
 
-\section*{5. Why Real Graphene Still Differs From Both Theories: Missing Zero-Energy Physics}
-Our solver hits \textbf{1.000} on simulated data yet achieves modest correlations ($0.45\text{--}0.65$) on real graphene. Subtracting the best fitted simulation from each real map (Figure~2) exposes the physical reason immediately: \textbf{real graphene and gold-standard CT-QMC deviate from IPT in opposite directions at zero energy.} Symmetric CT-QMC shows a strong excess peak at zero bias (red ridge, mean $+1.18$), whereas \emph{every} real STM experiment shows a pronounced zero-bias deficit (blue trench, mean $-0.37$ to $-0.55$) together with substantial electron--hole asymmetry ($12\%$--$46\%$ of residual variance vs.\ $1.5\%$ in symmetric CT-QMC).
+% ============================================================ 06
+\sect{06}{Outlook}{Limits and next steps}
+The perfect benchmark score holds for pseudo-experiments from the simulator we invert. It shows that the measurement model is identifiable, not that the solver is robust to instrument effects outside it. On real maps the fits are moderate, error bars are too narrow between grid points, and a blind angle misses by 0.05° when the truth lies outside the grid.
 
-To test whether missing zero-energy suppression truly drives this gap---rather than overfitting---we added just three constrained physical parameters (a zero-bias ``pseudogap'' dip plus an electron--hole asymmetry shift) and evaluated strictly out-of-sample on held-out filling blocks. Held-out correlation \textbf{more than doubled} on Wong~2020 ($0.18 \to 0.45$, error $-15\%$) and nearly doubled on Oh~2021 ($0.28 \to 0.51$, error $-18\%$). Thus, even replacing IPT with a zero-strain symmetric CT-QMC solver alone cannot explain real STM cascades; physical mechanisms that suppress zero-energy states (such as pseudogap or symmetry-broken order) and break electron--hole symmetry (such as heterostrain) are essential to close the gap with nature.
+A live instrument therefore needs a parameter library that covers the sample (it does not for Oh 2021), simulations at the measurement temperature (ours: 11.6 K; experiments: 0.25 K to about 6 K), and error bars that include interpolation between grid points, ideally from a continuous emulator. Next, we will fit CT-QMC directly to real maps and add our two 6 K simulations to the comparison.
 
-\vspace{-4pt}
-\begin{center}
-\includegraphics[height=2.95in,keepaspectratio]{../results/figures/fig6_task3_experimental_residuals.png}\\[-2pt]
-{\fontsize{7.6}{9.0}\selectfont\color{slate}\textbf{Figure 2 (Real Graphene vs.\ Gold-Standard Theory Residuals).} Left to right: observed map, best fitted IPT simulation, residual (Observed $-$ Fit), and error breakdown. Real STM maps (top three rows) all show a blue zero-bias deficit and electron--hole asymmetry, whereas symmetric CT-QMC (bottom row) shows an opposite-sign red excess peak at zero energy.}
-\end{center}
+\vspace{4pt}
+{\fontsize{7}{8.6}\selectfont\color{inkmuted}%
+{\monomed REFERENCES}\par\vspace{2pt}
+[1] D.~Wong et al., Nature 582, 198 (2020).
+[2] M.~Oh et al., Nature 600, 240 (2021).
+[3] Y.~Choi et al., Nat.\ Phys.\ 17, 1375 (2021).
+[4] G.~Rai, L.~Crippa et al., Phys.\ Rev.\ X 14, 031045 (2024).
+Challenge data and simulator: A.~Ustyuzhanin, Cascade Hunters starter kit (2026). \verify{reference details copied from the challenge dataset metadata; check before submission}\par}
+
+\end{multicols}
+
+\vspace{-2pt}
+\noindent\includegraphics[width=\textwidth]{figures/report_fig2_residuals.png}\par\vspace{1pt}
+\figcap{2}{(a to d) Three real STM maps and one CT-QMC simulation minus their best IPT fits, against bias (energy for CT-QMC) and filling $\nu$, in column-normalised units (slate: data below the model; ochre: above). Look along the dashed zero-bias line: slate for the three real maps, ochre for CT-QMC. (e) Held-out correlation without (ochre) and with (green) the three added parameters.}
 
 \end{document}
